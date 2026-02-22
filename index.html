@@ -1,0 +1,456 @@
+<html lang="de" class="no-js"> <!--<![endif]-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta property="og:image" content="https://www.drgruenewald.de/scripts/get.aspx?media=/shop/home/toplogo1.jpg">
+<meta property="og:title" content="Zahnarzt Koblenz, Dres. Grünewald Links - Dres. Grünewald, Zahnarzt Koblenz">
+<meta name="description" content="">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="<i, class=fa, aria-hidden=true>, class=fab, dr, grünewald, m.sc, fa-calendar, <img, class=social-img, src=/media/shop/layout/home/gruenewald-logo.svg, alt=, zahnarztpraxis, cora, dirk, ">
+<title>Zahnarzt Koblenz, Dres. Grünewald Links - Dres. Grünewald, Zahnarzt Koblenz</title>
+<link rel="shortcut icon" href="https://www.drgruenewald.de/scripts/get.aspx?media=/shop/layout/FavIcon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://www.drgruenewald.de/scripts/get.aspx?media=/shop/layout/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/include.css" type="text/css">
+<script src="/jsinclude/include.js" type="text/javascript"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script type="text/javascript" src="/media/health/toolbox/jquery/jquery-1.11.1.min.js"></script> 
+<script type="text/javascript" src="/media/health/toolbox/jquery/jquery-2.1.1.min.js"></script> 
+
+
+
+
+<script src="/media/health/toolbox/bootstrap/bootstrap.min.js"></script>
+<style>.modal-dialog { z-index: 1041; }</style>
+<script type="text/javascript" src="/media/health/toolbox/swiper/swiper-3-3-1.min.js"></script>
+<script type="text/javascript" src="/media/health/toolbox/owl-carousel/owl.carousel.min.js"></script>
+<script type="text/javascript" src="/media/health/toolbox/animate/wow-1.1.2.js"></script>
+<script type="text/javascript" src="/media/health/toolbox/ieq-image-gallery/ieq-image-gallery.js"></script>
+<script type="text/javascript" src="/media/health/toolbox/aktionsleiste/aktionsleiste.js"></script>
+
+<script>
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "//connect.facebook.net/de_DE/sdk.js#xfbml=1&version=v2.7";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+
+    $("body").attr("ontouchstart", "");
+
+
+
+    // Animate
+    var wow = new WOW({
+      boxClass: 'wow', // animated element css class (default is wow)
+      animateClass: 'animated', // animation css class (default is animated)
+      offset: 0, // distance to the element when triggering the animation (default is 0)
+      mobile: false, // trigger animations on mobile devices (default is true)
+      live: true, // act on asynchronously loaded content (default is true)
+      callback: function(box) {
+        // the callback is fired every time an animation is started
+        // the argument that is passed in is the DOM node being animated
+      },
+      scrollContainer: null // optional scroll container selector, otherwise use window
+    });
+
+    wow.init();
+
+
+    // append
+    $("#h1 .container").append($(".color-bg h1"));
+    $("#aktionsleiste_zurueck").appendTo($("#back"));
+
+    // GW Top-Thema
+    $(".gw-top-thema").wrap("<div class='gw-top-thema-swiper swiper-container'></div>");
+    $(".gw-top-thema-swiper").append("<div class='swiper-pagination'></div>");
+    $('.gw-top-thema').addClass('swiper-wrapper');
+    $('.gw-top-thema div').addClass('swiper-slide');
+
+    var swiper = new Swiper('.gw-top-thema-swiper ', {
+      pagination: '.swiper-pagination',
+      paginationClickable: true,
+      slidesPerView: 2,
+      loop: true,
+      autoplay: 3000,
+      speed: 500,
+      spaceBetween: 30,
+      breakpoints: {
+        1024: {
+          slidesPerView: 2,
+          spaceBetween: 30
+        },
+        992: {
+          slidesPerView: 1,
+          spaceBetween: 30
+        }
+      }
+    });
+
+
+    // Startseite
+    $(".praxisvideo-start h1").replaceWith('<h3>' + $(".praxisvideo-start h1").html() + '</h3>');
+
+
+
+    $('.gw-start-liste img').each(function() {
+      var src = $(this).attr("src").replace(".jpg", "-rwd.jpg");
+      $(this).attr("src", src);
+    });
+
+
+    // Iframe-Responsive
+    $("iframe.iframe-responsive").each(function() {
+      var ratio = 100 * $(this).attr("height") / $(this).attr("width");
+      if (!isNaN(ratio)) {
+        $(this).wrap('<div class="iframe-responsive" style="position:relative; width:100%; height:0; padding-bottom:' + ratio + '%; margin:' + $(this).css("margin") + ';"></div>');
+        $(this).css({
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          left: 0,
+          top: 0,
+          margin: 0,
+          padding: 0
+        });
+      }
+      $(this).removeClass("iframe-responsive");
+    });
+
+
+    // Aktionsleiste umschreiben von .gif auf .svg
+    $('.aktionsleiste img').each(function() {
+      var src = $(this).attr("src").replace(".gif", ".svg");
+      $(this).attr("src", src);
+    });
+
+    // Dropdownmenu: Wenn es eine Subnavi gibt
+    $(".vertical_menu ul li ul li").has("ul").addClass('more');
+
+    window.mmenu = new Mmenu( "#menu", {
+        /* light, dark, white, black, je nachdem, welches Theme vorher unter "extensions" war */
+        "theme": "white",
+
+        /* right-front oder left-front, vorher "position-*" unter "extensions" */
+        "offCanvas": {
+          "position": "right-front"
+        },
+
+        /* bleibt wie vorher, muss doch "add" ergänzt werden */
+        "navbar": {
+          "add": true,
+          "title": "Menü"
+        },
+
+        /*
+         Struktur bleibt identisch, die Links müssen angepasst werden:
+         - anstatt der fa-Klassen direkt auf dem a, wird ein i im Link ergänzt
+         - für Screenreader mit einem beschreibenden span.sr-only ergänzt werden
+        */
+        "navbars": [{
+          "position": "top",
+            "content": ["prev", "title", "close"]
+          }, {
+          "position": "bottom",
+          "content": [
+           "<a href='/kontakt' title='Kontakt'><i class='fa fas fa-map-marker fa-map-marker-alt' aria-hidden='true'></i><span class='sr-only'>Kontakt</span></a>",
+           "<a href='tel:+4926134871' title='Anrufen'><i class='fa fas fa-phone' aria-hidden='true'></i><span class='sr-only'>Anrufen</span></a>",
+           "<a href='/scripts/yaHRSKalender.aspx' title='Termin online buchen'><i class='fa fas fa-calendar fa-calendar-alt' aria-hidden='true'></i><span class='sr-only'>Termin online buchen</span></a>"
+          ]
+        }],
+      }, {
+        "language": "de",
+        "screenReader": {
+          "openSubmenu": "Untermenü öffnen",
+          "closeSubmenu": "Untermenü schließen",
+          "toggleSubmenu": "Untermenü umschalten"
+        },
+        "offCanvas": {
+          "screenReader": {
+            "closeMenu": "Menü schließen",
+            "openMenu": "Menü öffnen"
+          }
+        }
+      });
+
+      $(".mm-btn_close").click(function() {
+        window.mmenu.API.close();
+      });
+
+      //MMenu auf der aktuellen Seite öffnen
+      var submenu = $(".mm-menu li").find("a.open").last().next().attr("href");
+      window.mmenu.API.openPanel(document.querySelector(submenu));
+
+
+    $('.maps').click(function() {
+      $('.maps iframe').css("pointer-events", "auto");
+    });
+
+    $(".maps").mouseleave(function() {
+      $('.maps iframe').css("pointer-events", "none");
+    });
+
+
+
+    // shrink					
+    $(window).scroll(function() {
+      if ($(document).scrollTop() > 50) {
+        $('body').addClass('shrink');
+      } else {
+        $('body').removeClass('shrink');
+      }
+    });
+    // Footer FB Hinweis
+    if (location.href.indexOf('/karriere') > -1) {
+      $('footer .keywords').after($('.fb-hinweis'));
+    }
+  });
+
+</script>
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                                                      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                            })(window,document,'script','dataLayer','GTM-WSKG44T');</script>
+
+<script>
+  (function($) {
+    $.fn.stepFormQ = function(options) {
+      const settings = $.extend({
+        requiredNotice: "Dieser Schritt enthält mindestens ein unausgefülltes Pflichtfeld"
+      }, options);
+
+      /**
+     * Create the structure of the modal
+     * <div class="stepFormQ__modal">
+     *   <div class="stepFormQ__container">
+     *     <form class="stepFormQ"></form>
+     *   </div>
+     * </div>
+     */
+      $(this).each(function() {
+        const $stepFormModal = $("<div class='stepFormQ__modal'>");
+        const $stepFormContainer = $("<div class='stepFormQ__container'>");
+        const $stepFormClose = $("<div class='stepFormQ__close'>&times;</div>");
+
+        $stepFormContainer.append($stepFormClose);
+        $stepFormContainer.append($(this));
+        $stepFormModal.append($stepFormContainer);
+        $("body").append($stepFormModal);
+
+        /** Set name of step form */
+        $stepFormModal.attr("data-name", $(this).attr("id"));
+
+        const $steps = $(this).find("fieldset");
+
+        /** First step visible */
+        $steps.first().addClass("active");
+
+        /** Add navigation buttons to steps */
+        $steps.each(function (index) {
+          const $step = $(this);
+          const $btnWrapper = makeNavWrapper(index, $steps.length);
+
+          $step.append($btnWrapper);
+
+          if (index != 0) {
+            const $prevBtn = $("<a href='javascript:void()' class='stepFormQ__navBtn stepFormQ__navBtn--prev'>Zurück</a>");
+            $prevBtn.on("click", prevStep);
+            $btnWrapper.append($prevBtn);
+          }
+
+          if (index != $steps.length - 1) {
+            const $nextBtn = $("<a href='javascript:void()' class='stepFormQ__navBtn stepFormQ__navBtn--next'>Weiter</a>");
+            $nextBtn.on("click", nextStep);
+            $btnWrapper.append($nextBtn);
+          }
+
+          $btnWrapper.append($("<div class='stepFormQ__requiredNotice' style='display: none'>" + settings.requiredNotice + "</div>"));
+        });
+
+        $steps.find("input").on("keypress", function (e) {
+          if (e.which === 13) nextStep();
+        });
+
+        function makeNavWrapper (index, total) {
+          const $wrapper = $("<div class='stepFormQ__btnWrapper'>");
+
+          const $pagination = $("<div class='stepFormQ__pagination'>");
+          $pagination.html("Schritt " + (++index) + "/" + total);
+          $pagination.appendTo($wrapper);
+
+          return $wrapper;
+        }
+
+        /** Check if the step has required fields */
+        function isRequired ($step) {
+          return !!$step.find(":required").length;
+        }
+
+        /** Check if all required fields have been filled */
+        function checkRequired ($step) {
+          // Return true if no required fields are found
+          if (!$step.find(":required").length) return true;
+
+          // Check if all required fields have been filled
+          let allGood = true;
+          $step.find(":required").each(function() {
+            // Check if text input has text
+            if ($(this).is("input") && $(this).val() == "") {
+              allGood = false;
+            }
+            // Check if radio is checked
+            else if ($(this).is("[type=radio]") && !$("[name=" + $(this).attr("name") + "]").is(":checked")) {
+              allGood = false
+            }
+          });
+          return allGood;
+        }
+
+        /** Add required class to each fieldset */
+        $steps.each(function (index) {
+          const $step = $(this);
+
+          if ( isRequired($step) ) {
+            $step.addClass("required");
+          }
+        });
+
+        function nextStep () {
+          const $activeStep = $(".stepFormQ fieldset.active");
+
+          if ( checkRequired($activeStep) ) {
+            $activeStep.removeClass("active");
+            $activeStep.next("fieldset").addClass("active");
+          } else {
+            $activeStep.find(".stepFormQ__requiredNotice").show();
+          }
+        }
+
+        function prevStep () {
+          const $activeStep = $(".stepFormQ fieldset.active");
+          $activeStep.removeClass("active");
+          $activeStep.prev("fieldset").addClass("active");
+        }
+
+        /** Register open handlers */
+        function openModal (event) {
+          event.preventDefault();
+          $stepFormModal.addClass("active");
+        }
+        $("a[data-stepformq='" + $(this).attr("id") + "']").on("click", openModal);
+
+        /** Register close button */
+        function closeModal (event) {
+          event.preventDefault();
+          $stepFormModal.removeClass("active");
+        }
+        $stepFormClose.on("click", closeModal);
+
+      });
+    }
+  })(jQuery);
+
+  $(function() {
+    $(".stepFormQ").stepFormQ();
+  });
+
+</script>
+
+<script>
+  $(function() {
+    $('a[href*="#"].scroll-link').click(function(event) {
+      $("html, body").animate(
+        {
+          scrollTop: $($.attr(this, "href")).offset().top - $("header nav").outerHeight()
+        },
+        1000
+      );
+      event.preventDefault();
+    });
+  });
+</script>
+<script src="/scripts/get.aspx?media=/shop/layout/jsinclude/performance-monitor.js" defer></script></head>
+<!-- IP=144 -->
+<!-- SID=j1sr4gqueqrxsv0mtcthst4b -->
+<!-- ShopID=7362(-50) -->
+<!-- AppMode=offline -->
+<!-- Loc=1 -->
+<!-- Page generated=22.02.2026 22:24:01 -->
+<!-- Cached=True -->
+<body>
+<a href="/scripts/kontakt/mail.aspx" rel="nofollow" style="display:none">Kontakt</a>
+
+
+<div id="site-wrapper" class="social-media">
+
+
+  <main class="content-social-media">
+    <section class="section-content">
+      <div class="container-fluid">
+        
+
+<!-- nobr --> <p>
+  <img class="social-img" src="/media/shop/layout/home/gruenewald-logo.svg" alt="<!-- IEQ.SystemsLib.CMS.CMSFuncs. InsertContentHeadline(type=lang)([LF-Headline]) failed -->">
+</p>
+
+<div class="social-adresse">
+  <h3>Zahnarztpraxis
+    Dr. Cora Grünewald und
+    Dr. Dirk Grünewald, M.Sc. M.Sc.</h3>
+  <p>
+    Clemensstraße 4<br>
+    56068 Koblenz
+  </p>
+</div>
+
+
+<div class="linktree">
+  <ul class="auflistung">
+    <li><a href="https://www.drgruenewald.de" title="Gehe zu: Home"><i class="fa fa-home" aria-hidden="true"></i>
+        Homepage</a></li>
+    <li><a href="/scripts/yaHRSKalender.aspx" title="Gehe zu: Online-Terminanfrage"><i class="fa fa-calendar" aria-hidden="true"></i>Online-Terminanfrage</a></li>
+    <li><a href="https://karriere-drgruenewald-koblenz.de/" title="Gehe zu: Stellenangebote"><i class="fa fa-users" aria-hidden="true"></i>Stellenangebote</a></li>
+    <li><a href="/news/veranstaltungen" title="Gehe zu: Veranstaltungen"><i class="fa fa-calendar" aria-hidden="true"></i>Veranstaltungen</a></li>
+    <li><a href="https://www.facebook.com/zahnarztpraxis.gruenewald" title="Gehe zu: Facebook" target="_blank"><i class="fab fa-facebook"></i>Facebook</a></li>
+    <li><a href="https://www.instagram.com/zahnarztpraxis_dres_gruenewald" target="_blank" title="Gehe zu: Instagram"><i class="fab fa-instagram"></i>Instagram</a></li>
+    <li><a href="https://www.youtube.com/channel/UCxuaBnLIFTygbdBYumUV5Zg" title="Gehe zu: TikTok" target="_blank"><i class="fab fa-youtube"></i>YouTube</a></li>
+  </ul>
+</div>
+
+<p>
+  <a href="/kontakt/impressum" target="_self">Impressum</a><br>
+  <a href="/kontakt/datenschutz-gruenewald" target="_self">Datenschutz</a>
+</p><!-- noDivTab -->
+
+
+      </div>
+    </section>
+
+  </main>
+
+</div>
+<link rel="stylesheet" type="text/css" href="/includes/css/cookieManager.css">
+<script type="text/javascript" src="/includes/cookieManager.min.js" async></script>
+<script type="text/javascript">
+	$(document).ready(function() {
+		if ($('body a[href*="/datenschutzerklaerung"]').not('ul a[href*="/datenschutzerklaerung"], .aktionsleiste a[href*="/datenschutzerklaerung"], a#info-cookie').length === 0) {
+			if ($('footer').length === 0) {
+				$('body').append('<a class="datenschutz-bottom" style="margin-top:1.5em; padding:15px; display:block; background:#000; text-align:center; color:#fff;" href="/kontakt/datenschutz-gruenewald" target="_self" title="Gehe zu: Datenschutz" class="datenschutz-footer">Datenschutz</a>');
+			} else if ($('footer a[href*="/impressum"]').length === 0) {
+				$('body').append('<a class="datenschutz-bottom" style="margin-top:1.5em; padding:15px; display:block; background:#000; text-align:center; color:#fff;" href="/kontakt/datenschutz-gruenewald" target="_self" title="Gehe zu: Datenschutz" class="datenschutz-footer">Datenschutz</a>');
+			}  else {
+				$('footer a[href*="/impressum"]').after('&nbsp;<a href="/kontakt/datenschutz-gruenewald" target="_self" title="Gehe zu: Datenschutz" class="datenschutz-footer">Datenschutz</a>');
+			}
+		}
+	});
+</script>
+</body>
+</html>
